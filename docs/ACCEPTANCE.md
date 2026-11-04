@@ -17,7 +17,7 @@
 ## Technische Pflichtprüfungen
 
 - [ ] Äußere Bundle-Prüfsumme und alle Einträge in `SHA256SUMS` stimmen.
-- [ ] Sieben App-Archive entsprechen `manifest.tsv` und wurden in dokumentierter Reihenfolge aktiviert.
+- [ ] Acht App-Archive entsprechen `manifest.tsv` und wurden in dokumentierter Reihenfolge aktiviert.
 - [ ] `occ status` meldet keinen ausstehenden Datenbank-Upgradebedarf.
 - [ ] Bei aktivem Filzmann Kalender und LocalBase liefern die dokumentierten
   Klassenfilter für Kalenderabgleich und gemeinsamen Ferien-/Feiertagsabruf
@@ -30,7 +30,8 @@
 
 ## Fachliche Pflichtprüfungen
 
-- [ ] Suite-Quermenü bleibt in Kalender, Assistenzplanung, Urlaub, Räumen und Filzmann Recruitment erreichbar.
+- [ ] Suite-Quermenü bleibt in Kalender, Assistenzplanung, Urlaub, Räumen,
+  Filzmann Recruitment und Akutschichtvermittlung erreichbar.
 - [ ] Bei einer gesonderten BQ-Entwicklungsinstallation ist der BQ-Planer im
   Suite-Quermenü und allein über seinen Standalone-Einstieg erreichbar; diese
   Prüfung ist kein Bundle- oder Release-Nachweis.
@@ -43,6 +44,8 @@
 - [ ] Assistenzteams und Organisationsteams sind getrennt auswählbar und gemäß Hierarchie sichtbar.
 - [ ] Raumbuchungen benötigen Titel und Zweck; Überschneidungen sowie ungültige Zeitraster werden verhindert.
 - [ ] Stellen, Personen und Bewerbungen bleiben getrennt; kontrollierte Statuswechsel und abgeschlossene Interviews sind nachvollziehbar und unveränderlich.
+- [ ] Offene Akutschichten bleiben auf das zugeordnete Büro begrenzt;
+  Vermittlung, Kontaktversuche und Dokumentationsmarker sind nachvollziehbar.
 - [ ] Organisationsweite Einstellungen sind nur im Nextcloud-Adminbereich sichtbar; App-Einstellungen betreffen nur das aktuelle Konto.
 - [ ] Vertikales App-Scrolling, horizontaler Tabellenoverflow, Tastaturfokus und Dialogbedienung funktionieren.
 

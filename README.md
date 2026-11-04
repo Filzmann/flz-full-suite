@@ -1,10 +1,10 @@
 # Filzmann Full Suite für Nextcloud
 
-Die Filzmann Full Suite führt sechs eigenständige Fachprodukte für Dienst-, Assistenz-,
-Urlaubs-, Raum-, Bewerbungs- und Basisqualifizierungsprozesse unter einer
-gemeinsamen Navigation und Organisationskonfiguration. Der aktuelle
-Release-Candidate bündelt weiterhin die fünf bereits lieferbaren Produkte
-mit LocalBase und OrgSuite, insgesamt sieben Apps.
+Die Filzmann Full Suite führt sieben eigenständige Fachprodukte für Dienst-,
+Assistenz-, Urlaubs-, Raum-, Bewerbungs-, Basisqualifizierungs- und
+Akutschichtprozesse unter einer gemeinsamen Navigation und
+Organisationskonfiguration. Der nächste Release-Candidate bündelt die sechs
+lieferbaren Produkte mit LocalBase und OrgSuite, insgesamt acht Apps.
 
 > Status: Der nächste Release Candidate muss den OpenDesk-Boden Nextcloud 33
 > und seine ausdrücklich benannte Zielmajor enthalten. Die dafür nötigen
@@ -23,8 +23,9 @@ mit LocalBase und OrgSuite, insgesamt sieben Apps.
 | Filzmann Raumplaner | Zeitlich ausgerichtete, kollisionsfreie Raumbuchungen | [nextcloud-flzroom](https://github.com/Filzmann/nextcloud-flzroom) |
 | Filzmann Recruitment (`flzrecruitment`) | Stellen, Personen, Bewerbungen und versionierte Interviews | [nextcloud-flzrecruitment](https://github.com/Filzmann/nextcloud-flzrecruitment) |
 | Filzmann BQ-Planer (`flzbqplanung`) | Basisqualifizierungen, Curricula, Dozentinnen und Praxisreflexionen | noch nicht öffentlich veröffentlicht |
+| Akutschichtvermittlung (`flz_akut`) | Bürobezogene Vermittlung kurzfristig offener Assistenzschichten | [nextcloud-flz-akut](https://github.com/Filzmann/nextcloud-flz-akut) |
 
-Die fünf freigegebenen Fachapps sind einzeln verkauf-, installier- und nutzbar. Jedes
+Die sechs gebündelten Fachapps sind einzeln verkauf-, installier- und nutzbar. Jedes
 Produktbundle bringt LocalBase und OrgSuite als kompatible Infrastruktur mit;
 ab zwei Fachprodukten wird OrgSuite für gemeinsame Navigation und
 Administration aktiviert. Fehlende Integrationspartner werden nicht als
@@ -35,8 +36,10 @@ Der versionierte LocalBase-Produktkatalog trennt Menüzugehörigkeit,
 Standalone-Fähigkeit und Bundle-Zugehörigkeit. Filzmann Recruitment gehört zum
 gemeinsamen FLZ-Menü, zum vollständigen Archiv der Filzmann Full Suite und erhält ein eigenes
 Produktpaket. Es wird nicht in Produktpakete anderer Fachapps aufgenommen.
-Der BQ-Planer ist bereits Menü- und Standalone-Produkt, seine Full-Suite- und
-Einzelbundle-Flags bleiben bis zur Release-Reife deaktiviert.
+Die Akutschichtvermittlung gehört zum vollständigen Suite-Archiv und erhält
+ein eigenes Produktpaket. Der BQ-Planer ist bereits Menü- und
+Standalone-Produkt, seine Full-Suite- und Einzelbundle-Flags bleiben bis zur
+Release-Reife deaktiviert.
 
 Navigation erteilt keine Rechte; schreibende und lesende Zugriffskontrollen werden serverseitig in den jeweiligen Apps durchgesetzt. LocalBase und OrgSuite sind mitgelieferte Infrastruktur, keine separat vermarkteten Fachprodukte.
 
@@ -57,7 +60,7 @@ in den jeweiligen App-Repositories. Abgelöste Planstände werden nicht als
 zweite Dokumentwahrheit gepflegt; maßgeblich sind der Root-Zukunftsplan und
 die App-Roadmaps.
 
-Die fünf Produktbundles `flz-product-<app-id>-<release>.tar.gz`, das vollständige Suite-Bundle, Versionsmanifeste und SHA-256-Prüfsummen werden gemeinsam im jeweiligen GitHub-Release bereitgestellt. Produktinstallationen verwenden das enthaltene `install.sh` und nicht einzelne rohe Fachapp-Archive.
+Die sechs Produktbundles `flz-product-<app-id>-<release>.tar.gz`, das vollständige Suite-Bundle, Versionsmanifeste und SHA-256-Prüfsummen werden gemeinsam im jeweiligen GitHub-Release bereitgestellt. Produktinstallationen verwenden das enthaltene `install.sh` und nicht einzelne rohe Fachapp-Archive.
 
 ## Lizenz und Leistungen
 

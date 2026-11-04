@@ -8,12 +8,13 @@ und Staging-Abnahme ein Arbeitsstand und kein veröffentlichter Release.
 
 ## Produkte und Infrastruktur
 
-Verkaufbare Fachprodukte sind Filzmann Kalender (`flzcalendar`), Assistenzplanung
-(`flzplaner`), Filzmann Urlaubsplanung (`flzurlaub`), Filzmann Raumplaner (`flzroom`) und FLZ
-Recruitment (`flzrecruitment`). LocalBase und OrgSuite sind mitgelieferte
+Gebündelte Fachprodukte sind Filzmann Kalender (`flzcalendar`),
+Assistenzplanung (`flzplaner`), Filzmann Urlaubsplanung (`flzurlaub`),
+Filzmann Raumplaner (`flzroom`), FLZ Recruitment (`flzrecruitment`) und die
+Akutschichtvermittlung (`flz_akut`). LocalBase und OrgSuite sind mitgelieferte
 Infrastruktur und keine eigenständigen Fachprodukte.
 
-Der BQ-Planer (`flzbqplanung`) ist als sechstes, navigierbares
+Der BQ-Planer (`flzbqplanung`) ist als weiteres navigierbares
 Entwicklungsprodukt katalogisiert. Seine `fullSuiteBundle`- und
 `productBundle`-Flags bleiben bis zur dokumentierten Release-Reife `false`;
 damit verändert er die aktuellen Lieferartefakte nicht.
@@ -21,8 +22,9 @@ damit verändert er die aktuellen Lieferartefakte nicht.
 Jedes Produktbundle enthält LocalBase, OrgSuite und genau ein Fachprodukt. Bei
 genau einem aktiven Fachprodukt bleibt OrgSuite deaktiviert; ab zwei
 Fachprodukten aktiviert der geprüfte Installer OrgSuite. Das vollständige
-Suite-Bundle enthält alle sieben derzeit freigegebenen Apps. Filzmann Recruitment besitzt zusätzlich ein
-eigenes Produktpaket und wird nicht in die Pakete anderer Fachprodukte gelegt.
+Suite-Bundle enthält alle acht gebündelten Apps. Filzmann Recruitment und die
+Akutschichtvermittlung besitzen jeweils ein eigenes Produktpaket und werden
+nicht in die Pakete anderer Fachprodukte gelegt.
 
 Der versionierte Produktkatalog in LocalBase ist die kanonische Quelle für
 stabile Produkt-ID, Produkttyp, Reihenfolge, technische Einstiegsroute,

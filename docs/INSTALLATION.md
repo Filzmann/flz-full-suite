@@ -14,8 +14,9 @@ Verkaufbare Fachprodukte sind:
 - `flzcalendar` – Filzmann Kalender,
 - `flzplaner` – Assistenzplanung,
 - `flzurlaub` – Filzmann Urlaubsplanung,
-- `flzroom` – Filzmann Raumplaner.
-- `flzrecruitment` – Filzmann Recruitment.
+- `flzroom` – Filzmann Raumplaner,
+- `flzrecruitment` – Filzmann Recruitment,
+- `flz_akut` – Akutschichtvermittlung.
 
 `flzbqplanung` – Filzmann BQ-Planer – ist als Entwicklungsprodukt katalogisiert,
 aber noch nicht Bestandteil eines Installations- oder Suite-Bundles.
@@ -25,12 +26,13 @@ Jedes Produktbundle enthält zusätzlich eine kompatible Version von `localbase`
 Es gibt zwei Paketarten:
 
 - `flz-product-<app-id>-RELEASE.tar.gz` für die Installation oder Aktualisierung genau eines Fachprodukts,
-- `flz-full-suite-RELEASE.tar.gz` für eine vollständige Installation aller fünf Fachprodukte.
+- `flz-full-suite-RELEASE.tar.gz` für eine vollständige Installation aller sechs gebündelten Fachprodukte.
 
-Filzmann Recruitment wird im vollständigen Archiv der Filzmann Full Suite und als eigenes
-Produktpaket ausgeliefert. Es wird nicht stillschweigend Bestandteil eines
-anderen Fachproduktpakets. Der BQ-Planer wird in diesem Release noch nicht
-ausgeliefert. Menü- und Bundle-Zugehörigkeit werden im
+Filzmann Recruitment und die Akutschichtvermittlung werden im vollständigen
+Archiv der Filzmann Full Suite und jeweils als eigenes Produktpaket
+ausgeliefert. Sie werden nicht stillschweigend Bestandteil eines anderen
+Fachproduktpakets. Der BQ-Planer wird in diesem Release noch nicht ausgeliefert.
+Menü- und Bundle-Zugehörigkeit werden im
 mitgelieferten `flz-product-catalog.json` getrennt ausgewiesen; Navigation
 erteilt keine Rechte.
 
@@ -72,7 +74,7 @@ Nach ausgeführten App-Migrationen ist ein Downgrade durch bloßes Zurückkopier
 
 ## Einzelprodukt installieren
 
-Produktbundle und äußere Prüfsumme gemeinsam übertragen. Im Beispiel wird `PRODUCT` durch `flzcalendar`, `flzplaner`, `flzurlaub`, `flzroom` oder `flzrecruitment` und `RELEASE` durch die konkrete Releasebezeichnung ersetzt:
+Produktbundle und äußere Prüfsumme gemeinsam übertragen. Im Beispiel wird `PRODUCT` durch `flzcalendar`, `flzplaner`, `flzurlaub`, `flzroom`, `flzrecruitment` oder `flz_akut` und `RELEASE` durch die konkrete Releasebezeichnung ersetzt:
 
 ```bash
 sha256sum --check flz-product-PRODUCT-RELEASE.tar.gz.sha256
@@ -126,7 +128,7 @@ sha256sum --check SHA256SUMS
 
 `manifest.tsv` dokumentiert pro App Version, Git-Commit, SHA-256 und Signaturstatus.
 
-Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie der Einzelproduktinstaller. Er installiert alle fünf Fachprodukte, LocalBase und OrgSuite in der erforderlichen Reihenfolge und aktiviert anschließend die vollständige Suite. Die folgenden manuellen Schritte dienen nur als dokumentierter Ausweichweg, falls der Installer vor Beginn der Aktivierung nicht ausgeführt werden kann.
+Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie der Einzelproduktinstaller. Er installiert alle sechs gebündelten Fachprodukte, LocalBase und OrgSuite in der erforderlichen Reihenfolge und aktiviert anschließend die vollständige Suite. Die folgenden manuellen Schritte dienen nur als dokumentierter Ausweichweg, falls der Installer vor Beginn der Aktivierung nicht ausgeführt werden kann.
 
 ### Manueller Ausweichweg: Apps entpacken
 
@@ -138,6 +140,7 @@ Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie 
 <DEPLOY-KONTEXT> tar -xzf flzurlaub-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzroom-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzrecruitment-*.tar.gz -C <CUSTOM-APPS>/
+<DEPLOY-KONTEXT> tar -xzf flz_akut-*.tar.gz -C <CUSTOM-APPS>/
 ```
 
 Jedes Archiv enthält genau den zur App-ID passenden Wurzelordner. Keine Ordner umbenennen.
@@ -158,6 +161,7 @@ cd <NEXTCLOUD-ROOT>
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzurlaub
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzroom
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzrecruitment
+<RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flz_akut
 <RUNTIME-KONTEXT> <CLI-PHP> occ status
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:list --enabled
 ```

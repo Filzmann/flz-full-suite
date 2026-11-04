@@ -14,7 +14,8 @@ Vor dem ersten Import realer Personaldaten müssen benannt sein:
 - technische Administration für Nextcloud, Datenbank, Backup und Wiederherstellung,
 - fachliche Verantwortung für Organisationshierarchie, Gruppen und Freigaben,
 - Ansprechperson für Datenschutz und betriebliche Mitbestimmung,
-- Freigabeverantwortliche für Kalender, Assistenzplanung, Urlaub, Räume und Recruitment,
+- Freigabeverantwortliche für Kalender, Assistenzplanung, Urlaub, Räume,
+  Recruitment und Akutschichtvermittlung,
 - Meldeweg und Reaktionszeit bei Störungen.
 
 Die Suite ist eine Planungsanwendung, kein revisionssicheres Personalabrechnungs- oder Zeiterfassungssystem. Berechtigungen werden serverseitig aus Nextcloud-Konto, Gruppen, Organisationshierarchie und konfigurierten Peer-Freigaben ermittelt.
@@ -90,7 +91,9 @@ Beide Befehle müssen bei aktiver App genau einen Eintrag liefern. Der Zeitstemp
 
 Zusätzlich kontrollieren:
 
-- neue Fehler der Logger `orgsuite`, `flzcalendar`, `flzplaner`, `flzurlaub`, `flzroom`, `flzrecruitment` und bei einer Entwicklungsinstallation `flzbqplanung`,
+- neue Fehler der Logger `orgsuite`, `flzcalendar`, `flzplaner`, `flzurlaub`,
+  `flzroom`, `flzrecruitment`, `flz_akut` und bei einer
+  Entwicklungsinstallation `flzbqplanung`,
 - fehlgeschlagene Cron-/Background-Jobs,
 - Datenbank-, Dateisystem- und Inode-Auslastung,
 - Zertifikatsablauf und Erreichbarkeit der Nextcloud-Instanz,
