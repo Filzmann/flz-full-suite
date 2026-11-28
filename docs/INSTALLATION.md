@@ -21,7 +21,7 @@ Verkaufbare Fachprodukte sind:
 `flzbqplanung` – Filzmann BQ-Planer – ist als Entwicklungsprodukt katalogisiert,
 aber noch nicht Bestandteil eines Installations- oder Suite-Bundles.
 
-Jedes Produktbundle enthält zusätzlich eine kompatible Version von `localbase` und `orgsuite`. Diese beiden Apps sind mitgelieferte technische Infrastruktur und keine separaten Fachprodukte. Die Fachapps funktionieren einzeln. Ab zwei aktivierten FLZ-Fachprodukten bündelt OrgSuite Navigation und Organisationsadministration.
+Jedes Produktbundle enthält zusätzlich eine kompatible Version von `orgsuite`. OrgSuite ist mitgelieferte technische Infrastruktur und kein separates Fachprodukt. Die Fachapps funktionieren einzeln. Ab zwei aktivierten FLZ-Fachprodukten bündelt OrgSuite Navigation und Organisationsadministration.
 
 Es gibt zwei Paketarten:
 
@@ -90,7 +90,7 @@ sha256sum --check SHA256SUMS
 Der Installer:
 
 1. prüft alle inneren SHA-256-Summen und Archivwurzeln,
-2. installiert beziehungsweise aktualisiert zuerst `localbase`, dann die Fachapp,
+2. installiert beziehungsweise aktualisiert zuerst `orgsuite`, dann die Fachapp,
 3. verhindert ein unbeabsichtigtes Downgrade auf eine gleiche oder ältere Appversion,
 4. lässt OrgSuite bei genau einem aktiven FLZ-Produkt deaktiviert,
 5. aktiviert OrgSuite automatisch, sobald mindestens zwei FLZ-Produkte aktiv sind,
@@ -128,12 +128,11 @@ sha256sum --check SHA256SUMS
 
 `manifest.tsv` dokumentiert pro App Version, Git-Commit, SHA-256 und Signaturstatus.
 
-Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie der Einzelproduktinstaller. Er installiert alle sechs gebündelten Fachprodukte, LocalBase und OrgSuite in der erforderlichen Reihenfolge und aktiviert anschließend die vollständige Suite. Die folgenden manuellen Schritte dienen nur als dokumentierter Ausweichweg, falls der Installer vor Beginn der Aktivierung nicht ausgeführt werden kann.
+Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie der Einzelproduktinstaller. Er installiert alle sechs gebündelten Fachprodukte und OrgSuite in der erforderlichen Reihenfolge und aktiviert anschließend die vollständige Suite. Die folgenden manuellen Schritte dienen nur als dokumentierter Ausweichweg, falls der Installer vor Beginn der Aktivierung nicht ausgeführt werden kann.
 
 ### Manueller Ausweichweg: Apps entpacken
 
 ```bash
-<DEPLOY-KONTEXT> tar -xzf localbase-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf orgsuite-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzcalendar-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzplaner-*.tar.gz -C <CUSTOM-APPS>/
@@ -154,7 +153,6 @@ Auf einem leeren Staging-System können die Apps direkt in Abhängigkeitsreihenf
 
 ```bash
 cd <NEXTCLOUD-ROOT>
-<RUNTIME-KONTEXT> <CLI-PHP> occ app:enable localbase
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable orgsuite
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzcalendar
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzplaner

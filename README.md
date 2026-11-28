@@ -15,7 +15,6 @@ lieferbaren Produkte mit LocalBase und OrgSuite, insgesamt acht Apps.
 
 | App | Aufgabe | Quellcode |
 | --- | --- | --- |
-| LocalBase | Gemeinsame Organisations-, Rechte-, Kalender- und UI-Verträge | [nextcloud-localbase](https://github.com/Filzmann/nextcloud-localbase) |
 | OrgSuite | Gemeinsame FLZ-/BR-Navigation und app-übergreifende Administration | [nextcloud-orgsuite](https://github.com/Filzmann/nextcloud-orgsuite) |
 | Filzmann Kalender | Dienste, Termine, Sperrtermine, Personensuche und Meetinglücken | [nextcloud-flzcalendar](https://github.com/Filzmann/nextcloud-flzcalendar) |
 | Assistenzplanung | Monatliche Wunschdienstplanung für dynamische Assistenzteams | [nextcloud-flzplaner](https://github.com/Filzmann/nextcloud-flzplaner) |
@@ -26,7 +25,7 @@ lieferbaren Produkte mit LocalBase und OrgSuite, insgesamt acht Apps.
 | Akutschichtvermittlung (`flz_akut`) | Bürobezogene Vermittlung kurzfristig offener Assistenzschichten | [nextcloud-flz-akut](https://github.com/Filzmann/nextcloud-flz-akut) |
 
 Die sechs gebündelten Fachapps sind einzeln verkauf-, installier- und nutzbar. Jedes
-Produktbundle bringt LocalBase und OrgSuite als kompatible Infrastruktur mit;
+Produktbundle bringt OrgSuite als kompatible Infrastruktur mit;
 ab zwei Fachprodukten wird OrgSuite für gemeinsame Navigation und
 Administration aktiviert. Fehlende Integrationspartner werden nicht als
 Fehler behandelt: Die jeweilige Direktfunktion entfällt oder bleibt als
