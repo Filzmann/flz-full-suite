@@ -14,7 +14,7 @@ Verkaufbare Fachprodukte sind:
 - `flzcalendar` – Filzmann Kalender,
 - `flzplaner` – Assistenzplanung,
 - `flzurlaub` – Filzmann Urlaubsplanung,
-- `flzroom` – Filzmann Raumplaner,
+- `flzrooms` – Filzmann Raumplaner,
 - `flzrecruitment` – Filzmann Recruitment,
 - `flz_akut` – Akutschichtvermittlung.
 
@@ -83,7 +83,7 @@ Nach ausgeführten App-Migrationen ist ein Downgrade durch bloßes Zurückkopier
 
 ## Einzelprodukt installieren
 
-Produktbundle und äußere Prüfsumme gemeinsam übertragen. Im Beispiel wird `PRODUCT` durch `flzcalendar`, `flzplaner`, `flzurlaub`, `flzroom`, `flzrecruitment` oder `flz_akut` und `RELEASE` durch die konkrete Releasebezeichnung ersetzt:
+Produktbundle und äußere Prüfsumme gemeinsam übertragen. Im Beispiel wird `PRODUCT` durch `flzcalendar`, `flzplaner`, `flzurlaub`, `flzrooms`, `flzrecruitment` oder `flz_akut` und `RELEASE` durch die konkrete Releasebezeichnung ersetzt:
 
 ```bash
 sha256sum --check flz-product-PRODUCT-RELEASE.tar.gz.sha256
@@ -146,7 +146,7 @@ Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie 
 <DEPLOY-KONTEXT> tar -xzf flzcalendar-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzplaner-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzurlaub-*.tar.gz -C <CUSTOM-APPS>/
-<DEPLOY-KONTEXT> tar -xzf flzroom-*.tar.gz -C <CUSTOM-APPS>/
+<DEPLOY-KONTEXT> tar -xzf flzrooms-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzrecruitment-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flz_akut-*.tar.gz -C <CUSTOM-APPS>/
 ```
@@ -166,7 +166,7 @@ cd <NEXTCLOUD-ROOT>
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzcalendar
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzplaner
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzurlaub
-<RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzroom
+<RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzrooms
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzrecruitment
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flz_akut
 <RUNTIME-KONTEXT> <CLI-PHP> occ status
