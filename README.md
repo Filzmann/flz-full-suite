@@ -19,7 +19,7 @@ lieferbaren Produkte mit LocalBase und OrgSuite, insgesamt acht Apps.
 | Filzmann Kalender | Dienste, Termine, Sperrtermine, Personensuche und Meetinglücken | [nextcloud-flzcalendar](https://github.com/Filzmann/nextcloud-flzcalendar) |
 | Assistenzplanung | Monatliche Wunschdienstplanung für dynamische Assistenzteams | [nextcloud-flzplaner](https://github.com/Filzmann/nextcloud-flzplaner) |
 | Filzmann Urlaubsplanung | Geplante und genehmigte Urlaube mit Rechte- und Konfliktprüfung | [nextcloud-flzurlaub](https://github.com/Filzmann/nextcloud-flzurlaub) |
-| Filzmann Rooms (`flzrooms`) | Zeitlich ausgerichtete, kollisionsfreie Raumbuchungen | [nextcloud-flzroom](https://github.com/Filzmann/nextcloud-flzroom) |
+| Filzmann Rooms (`flzrooms`) | Zeitlich ausgerichtete, kollisionsfreie Raumbuchungen | [nextcloud-flzrooms](https://github.com/Filzmann/nextcloud-flzrooms) |
 | Filzmann Recruitment (`flzrecruitment`) | Stellen, Personen, Bewerbungen und versionierte Interviews | [nextcloud-flzrecruitment](https://github.com/Filzmann/nextcloud-flzrecruitment) |
 | Filzmann BQ-Planer (`flzbqplanung`) | Basisqualifizierungen, Curricula, Dozentinnen und Praxisreflexionen | noch nicht öffentlich veröffentlicht |
 | Akutschichtvermittlung (`flz_akut`) | Bürobezogene Vermittlung kurzfristig offener Assistenzschichten | [nextcloud-flz-akut](https://github.com/Filzmann/nextcloud-flz-akut) |
