@@ -92,7 +92,7 @@ Beide Befehle müssen bei aktiver App genau einen Eintrag liefern. Der Zeitstemp
 Zusätzlich kontrollieren:
 
 - neue Fehler der Logger `orgsuite`, `flzcalendar`, `flzplaner`, `flzurlaub`,
-  `flzroom`, `flzrecruitment`, `flz_akut` und bei einer
+  `flzrooms`, `flzrecruitment`, `flz_akut` und bei einer
   Entwicklungsinstallation `flzbqplanung`,
 - fehlgeschlagene Cron-/Background-Jobs,
 - Datenbank-, Dateisystem- und Inode-Auslastung,

@@ -10,7 +10,7 @@ und Staging-Abnahme ein Arbeitsstand und kein veröffentlichter Release.
 
 Gebündelte Fachprodukte sind Filzmann Kalender (`flzcalendar`),
 Assistenzplanung (`flzplaner`), Filzmann Urlaubsplanung (`flzurlaub`),
-Filzmann Raumplaner (`flzroom`), FLZ Recruitment (`flzrecruitment`) und die
+Filzmann Raumplaner (`flzrooms`), FLZ Recruitment (`flzrecruitment`) und die
 Akutschichtvermittlung (`flz_akut`). LocalBase und OrgSuite sind mitgelieferte
 Infrastruktur und keine eigenständigen Fachprodukte.
 

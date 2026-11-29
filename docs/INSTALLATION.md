@@ -14,7 +14,7 @@ Verkaufbare Fachprodukte sind:
 - `flzcalendar` – Filzmann Kalender,
 - `flzplaner` – Assistenzplanung,
 - `flzurlaub` – Filzmann Urlaubsplanung,
-- `flzroom` – Filzmann Raumplaner,
+- `flzrooms` – Filzmann Raumplaner,
 - `flzrecruitment` – Filzmann Recruitment,
 - `flz_akut` – Akutschichtvermittlung.
 
@@ -60,6 +60,15 @@ cd <NEXTCLOUD-ROOT>
 
 Webserver und CLI müssen dieselbe unterstützte PHP-Hauptversion verwenden. Das Verzeichnis `custom_apps/` muss existieren und für den vorgesehenen Deploymentprozess beschreibbar sein.
 
+Wird `custom_apps/` über einen eigenen `apps_paths`-Eintrag in `config.php` eingebunden, muss dessen `path` ein kanonischer absoluter Pfad sein: Präfix ist der per `realpath` aufgelöste Nextcloud-Root (`<NEXTCLOUD-ROOT>`), ohne `..`-Segmente und ohne abweichenden Symlink-Pfad. Andernfalls meldet der Nextcloud-Web-Updater dieses Verzeichnis im Schritt „Check for expected files" als unerwartetes Element und blockiert das Update; `occ upgrade` ist von dieser Prüfung nicht betroffen. Beispiel:
+
+```php
+'apps_paths' => [
+    ['path' => '<NEXTCLOUD-ROOT>/apps', 'url' => '/apps', 'writable' => false],
+    ['path' => '<NEXTCLOUD-ROOT>/custom_apps', 'url' => '/custom_apps', 'writable' => true],
+],
+```
+
 ## Backup und Rückbau
 
 Vor einer Installation auf einer bereits genutzten Instanz mindestens sichern:
@@ -74,7 +83,7 @@ Nach ausgeführten App-Migrationen ist ein Downgrade durch bloßes Zurückkopier
 
 ## Einzelprodukt installieren
 
-Produktbundle und äußere Prüfsumme gemeinsam übertragen. Im Beispiel wird `PRODUCT` durch `flzcalendar`, `flzplaner`, `flzurlaub`, `flzroom`, `flzrecruitment` oder `flz_akut` und `RELEASE` durch die konkrete Releasebezeichnung ersetzt:
+Produktbundle und äußere Prüfsumme gemeinsam übertragen. Im Beispiel wird `PRODUCT` durch `flzcalendar`, `flzplaner`, `flzurlaub`, `flzrooms`, `flzrecruitment` oder `flz_akut` und `RELEASE` durch die konkrete Releasebezeichnung ersetzt:
 
 ```bash
 sha256sum --check flz-product-PRODUCT-RELEASE.tar.gz.sha256
@@ -137,7 +146,7 @@ Der Suite-Installer nutzt dieselben Prüfungen, Backups und Rückbaugrenzen wie 
 <DEPLOY-KONTEXT> tar -xzf flzcalendar-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzplaner-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzurlaub-*.tar.gz -C <CUSTOM-APPS>/
-<DEPLOY-KONTEXT> tar -xzf flzroom-*.tar.gz -C <CUSTOM-APPS>/
+<DEPLOY-KONTEXT> tar -xzf flzrooms-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flzrecruitment-*.tar.gz -C <CUSTOM-APPS>/
 <DEPLOY-KONTEXT> tar -xzf flz_akut-*.tar.gz -C <CUSTOM-APPS>/
 ```
@@ -157,7 +166,7 @@ cd <NEXTCLOUD-ROOT>
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzcalendar
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzplaner
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzurlaub
-<RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzroom
+<RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzrooms
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flzrecruitment
 <RUNTIME-KONTEXT> <CLI-PHP> occ app:enable flz_akut
 <RUNTIME-KONTEXT> <CLI-PHP> occ status
