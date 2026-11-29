@@ -60,6 +60,15 @@ cd <NEXTCLOUD-ROOT>
 
 Webserver und CLI müssen dieselbe unterstützte PHP-Hauptversion verwenden. Das Verzeichnis `custom_apps/` muss existieren und für den vorgesehenen Deploymentprozess beschreibbar sein.
 
+Wird `custom_apps/` über einen eigenen `apps_paths`-Eintrag in `config.php` eingebunden, muss dessen `path` ein kanonischer absoluter Pfad sein: Präfix ist der per `realpath` aufgelöste Nextcloud-Root (`<NEXTCLOUD-ROOT>`), ohne `..`-Segmente und ohne abweichenden Symlink-Pfad. Andernfalls meldet der Nextcloud-Web-Updater dieses Verzeichnis im Schritt „Check for expected files" als unerwartetes Element und blockiert das Update; `occ upgrade` ist von dieser Prüfung nicht betroffen. Beispiel:
+
+```php
+'apps_paths' => [
+    ['path' => '<NEXTCLOUD-ROOT>/apps', 'url' => '/apps', 'writable' => false],
+    ['path' => '<NEXTCLOUD-ROOT>/custom_apps', 'url' => '/custom_apps', 'writable' => true],
+],
+```
+
 ## Backup und Rückbau
 
 Vor einer Installation auf einer bereits genutzten Instanz mindestens sichern:
