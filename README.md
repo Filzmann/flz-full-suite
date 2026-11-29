@@ -4,7 +4,9 @@ Die Filzmann Full Suite führt sieben eigenständige Fachprodukte für Dienst-,
 Assistenz-, Urlaubs-, Raum-, Bewerbungs-, Basisqualifizierungs- und
 Akutschichtprozesse unter einer gemeinsamen Navigation und
 Organisationskonfiguration. Der nächste Release-Candidate bündelt die sechs
-lieferbaren Produkte mit LocalBase und OrgSuite, insgesamt acht Apps.
+lieferbaren Produkte mit OrgSuite, insgesamt sieben Apps. Erforderliche
+Kategorie-B-Provider wie `flz_organization` müssen zusätzlich vor Auslieferung
+über den geprüften Installationsvertrag nachgewiesen werden.
 
 > Status: Der nächste Release Candidate muss den OpenDesk-Boden Nextcloud 33
 > und seine ausdrücklich benannte Zielmajor enthalten. Die dafür nötigen
@@ -31,7 +33,7 @@ Administration aktiviert. Fehlende Integrationspartner werden nicht als
 Fehler behandelt: Die jeweilige Direktfunktion entfällt oder bleibt als
 manueller Fachweg verfügbar.
 
-Der versionierte LocalBase-Produktkatalog trennt Menüzugehörigkeit,
+Der versionierte Produktkatalog in OrgSuite trennt Menüzugehörigkeit,
 Standalone-Fähigkeit und Bundle-Zugehörigkeit. Filzmann Recruitment gehört zum
 gemeinsamen FLZ-Menü, zum vollständigen Archiv der Filzmann Full Suite und erhält ein eigenes
 Produktpaket. Es wird nicht in Produktpakete anderer Fachapps aufgenommen.
@@ -40,7 +42,10 @@ ein eigenes Produktpaket. Der BQ-Planer ist bereits Menü- und
 Standalone-Produkt, seine Full-Suite- und Einzelbundle-Flags bleiben bis zur
 Release-Reife deaktiviert.
 
-Navigation erteilt keine Rechte; schreibende und lesende Zugriffskontrollen werden serverseitig in den jeweiligen Apps durchgesetzt. LocalBase und OrgSuite sind mitgelieferte Infrastruktur, keine separat vermarkteten Fachprodukte.
+Navigation erteilt keine Rechte; schreibende und lesende Zugriffskontrollen
+werden serverseitig in den jeweiligen Apps durchgesetzt. OrgSuite ist
+mitgelieferte Infrastruktur und kein separat vermarktetes Fachprodukt.
+LocalBase ist keine Laufzeit- oder Bundle-Abhängigkeit mehr.
 
 ## Installation und Abnahme
 

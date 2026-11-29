@@ -4,8 +4,10 @@ Dieses Handbuch ergänzt die Installationsanleitung. Es gilt für einzeln oder
 gemeinsam ausgelieferte FLZ-Fachprodukte auf der durch den konkreten
 Releasekandidaten nachgewiesenen Nextcloud-Zielmajor mit PHP ab 8.3. Der
 deklarierte Bereich aller enthaltenen Apps muss zugleich den OpenDesk-Boden
-Nextcloud 33 enthalten. `localbase` und bei mehreren Produkten `orgsuite`
-sind mitgelieferte Infrastruktur.
+Nextcloud 33 enthalten. `orgsuite` ist mitgelieferte Infrastruktur und wird ab
+zwei Fachprodukten aktiviert. Zusätzlich benötigte Kategorie-B-Provider wie
+`flz_organization` gehören zum geprüften Installationsstand; LocalBase ist
+keine Laufzeitabhängigkeit mehr.
 
 ## Verantwortlichkeiten vor der Inbetriebnahme
 
@@ -27,7 +29,7 @@ Ein konsistenter Wiederherstellungspunkt umfasst immer gemeinsam:
 - Datenbank-Dump der vollständigen Nextcloud-Datenbank,
 - Nextcloud-`config/`,
 - Nextcloud-`data/`,
-- alle installierten FLZ-Fachapp-Verzeichnisse sowie `localbase` und gegebenenfalls `orgsuite` unter `custom_apps/`,
+- alle installierten FLZ-Fachapp-Verzeichnisse sowie OrgSuite und alle tatsächlich benötigten Kategorie-B-Provider unter den konfigurierten Nextcloud-App-Pfaden,
 - das eingesetzte Releasebundle einschließlich `manifest.tsv`, `SHA256SUMS` und äußerer SHA-256-Datei,
 - dokumentierte Nextcloud-, PHP-, Datenbank- und Webserverversion.
 
@@ -59,7 +61,11 @@ Der Rückbauweg ist bewusst einfach und vollständig:
 5. `occ status`, App-Liste und Nextcloud-Log prüfen.
 6. Technische und fachliche Kurzabnahme wiederholen.
 
-Ein einzelnes App-Verzeichnis wird nur dann isoliert zurückgerollt, wenn nachweislich keine Migration und kein app-übergreifender Vertragswechsel stattgefunden hat. `localbase` darf nicht deaktiviert oder entfernt werden, solange ein katalogisiertes FLZ-Fachprodukt aktiv ist. OrgSuite darf nur deaktiviert werden, wenn ihre FLZ-/BR-Navigation und ihr Adminadapter nicht mehr benötigt werden.
+Ein einzelnes App-Verzeichnis wird nur dann isoliert zurückgerollt, wenn
+nachweislich keine Migration und kein app-übergreifender Vertragswechsel
+stattgefunden hat. Erforderliche Kategorie-B-Provider dürfen nur nach Prüfung
+aller aktiven Consumer deaktiviert oder entfernt werden. OrgSuite darf nur
+deaktiviert werden, wenn ihre FLZ-/BR-Navigation nicht mehr benötigt wird.
 
 ## Regelmäßige Betriebsprüfung
 
@@ -72,7 +78,7 @@ Mindestens nach Deployments und ansonsten nach betrieblichem Standard prüfen:
 <RUNTIME-KONTEXT> <CLI-PHP> occ config:system:get loglevel
 ```
 
-Bei installiertem Filzmann Kalender beziehungsweise LocalBase werden nach einem
+Bei installiertem Filzmann Kalender beziehungsweise `flz_organization` werden nach einem
 Update zusätzlich die beiden periodischen Jobs gezielt geprüft. Die
 Klassenfilter vermeiden, dass sie bei großen Instanzen außerhalb des
 Standardlimits von `background-job:list` liegen:
@@ -83,7 +89,7 @@ Standardlimits von `background-job:list` liegen:
   --output=json_pretty
 
 <RUNTIME-KONTEXT> <CLI-PHP> occ background-job:list \
-  --class='OCA\LocalBase\BackgroundJob\RefreshHolidayCalendarJob' \
+  --class='OCA\FlzOrganization\BackgroundJob\RefreshHolidayCalendarJob' \
   --output=json_pretty
 ```
 
