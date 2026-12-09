@@ -22,6 +22,7 @@ Releasearchive werden als GitHub-Release-Assets veröffentlicht und nicht dauerh
 ## Veröffentlichung
 
 - Vor jedem Release das Delivery-Gate im lokalen Parent-Workspace erfolgreich ausführen.
+- Bedienungsbeständigkeit („Was funktioniert, darf bleiben“, verbindlich ab 2026-12-04): Das Release-Gate „Bedienungsregression“ in `docs/DELIVERY-GATE.md` ist vor jedem Release je betroffener App mit dokumentierter Auswirkungsanalyse und Referenzstand zu erfüllen; wesentliche Änderungen am erlernten Bedienablauf benötigen die explizite Freigabe durch Simon.
 - Versionen, Commit-IDs und SHA-256-Prüfsummen müssen mit dem erzeugten Manifest übereinstimmen.
 - Releasekandidaten klar als nicht produktionsfreigegeben kennzeichnen.
 - Installation auf einem frischen Staging-System, Rückbau, Datenschutzprüfung und fachliche Abnahme bleiben vor Production verpflichtend.

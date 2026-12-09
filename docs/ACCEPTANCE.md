@@ -17,9 +17,9 @@
 ## Technische Pflichtprüfungen
 
 - [ ] Äußere Bundle-Prüfsumme und alle Einträge in `SHA256SUMS` stimmen.
-- [ ] Acht App-Archive entsprechen `manifest.tsv` und wurden in dokumentierter Reihenfolge aktiviert.
+- [ ] Die sieben katalogisierten App-Archive entsprechen `manifest.tsv` und wurden in dokumentierter Reihenfolge aktiviert; weitere erforderliche Kategorie-B-Provider sind kompatibel verfügbar.
 - [ ] `occ status` meldet keinen ausstehenden Datenbank-Upgradebedarf.
-- [ ] Bei aktivem Filzmann Kalender und LocalBase liefern die dokumentierten
+- [ ] Bei aktivem Filzmann Kalender und `flz_organization` liefern die dokumentierten
   Klassenfilter für Kalenderabgleich und gemeinsamen Ferien-/Feiertagsabruf
   jeweils genau einen registrierten Hintergrundjob.
 - [ ] Delivery-Gate einschließlich DDEV-/Zielserverstatus ist erfolgreich.

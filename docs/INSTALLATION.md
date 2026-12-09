@@ -21,7 +21,13 @@ Verkaufbare Fachprodukte sind:
 `flzbqplanung` – Filzmann BQ-Planer – ist als Entwicklungsprodukt katalogisiert,
 aber noch nicht Bestandteil eines Installations- oder Suite-Bundles.
 
-Jedes Produktbundle enthält zusätzlich eine kompatible Version von `orgsuite`. OrgSuite ist mitgelieferte technische Infrastruktur und kein separates Fachprodukt. Die Fachapps funktionieren einzeln. Ab zwei aktivierten FLZ-Fachprodukten bündelt OrgSuite Navigation und Organisationsadministration.
+Jedes Produktbundle enthält zusätzlich eine kompatible Version von `orgsuite`.
+OrgSuite ist mitgelieferte technische Infrastruktur und kein separates
+Fachprodukt. Die Fachapps funktionieren einzeln. Ab zwei aktivierten
+FLZ-Fachprodukten bündelt OrgSuite die Navigation und verlinkt die separate
+Organisationsverwaltung. Zusätzlich erforderliche Kategorie-B-Provider wie
+`flz_organization` müssen vor Auslieferung kompatibel nachgewiesen werden;
+sie sind nicht automatisch Bestandteil der katalogisierten Produktarchive.
 
 Es gibt zwei Paketarten:
 
@@ -186,7 +192,10 @@ Sobald offizielle app-spezifische Zertifikate vorliegen, kann der Release-Builde
 
 ## Organisationskonfiguration
 
-Bei einem einzelnen FLZ-Fachprodukt erscheinen die organisationsweiten Einstellungen im Nextcloud-Adminabschnitt dieses Produkts. Ab zwei aktivierten FLZ-Fachprodukten erscheinen sie im Adminabschnitt der OrgSuite. Dort prüfen:
+Die organisationsweiten Einstellungen werden in der geschützten Verwaltung
+von `flz_organization` gepflegt. Der OrgSuite-Adminabschnitt verlinkt dorthin;
+die Anzahl aktivierter Fachprodukte verschiebt weder Datenownership noch
+Admin-API. Dort prüfen:
 
 - Rollen- und Gruppen-IDs,
 - Bereiche Nordost, West und Süd,
@@ -205,7 +214,7 @@ Demo-Packs werden nie automatisch ausgeführt und importieren keine WordPress-Be
 ## Abnahmekriterien
 
 - Bei einer Fachapp ist ihr eigener Nextcloud-Einstieg sichtbar; ab zwei Fachapps bleibt das Suite-Menü in allen Fachapps sichtbar.
-- Organisationsadministration erscheint bei einer Fachapp dort und ab zwei Fachapps ausschließlich in OrgSuite.
+- Organisationsadministration wird in `flz_organization` gepflegt; der OrgSuite-Link führt zu derselben geschützten Verwaltung.
 - Normale Konten sehen nur eigene, gemeinsame oder unterstellte Sichten.
 - Direkte API-Aufrufe auf verbotene Ziele werden serverseitig abgewiesen.
 - Schreibzugriffe ohne CSRF-Token ergeben HTTP 412.

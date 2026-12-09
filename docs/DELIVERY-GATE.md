@@ -25,7 +25,13 @@ Geprüft werden:
 - reproduzierbarer Paketbau, Archivwurzeln und SHA-256-Prüfsummen,
 - sechs Produktbundles mit Installer sowie das vollständige Suite-Bundle.
 
-Der Installer-Contract wird mit einer künstlichen Nextcloud-/`occ`-Umgebung geprüft: Das erste Fachprodukt aktiviert LocalBase und bleibt ohne OrgSuite, jede der fünfzehn möglichen Produktpaarungen aktiviert OrgSuite, der vollständige Suite-Installer aktiviert alle Apps, und manipulierte Prüfsummen werden abgewiesen.
+Der Installer-Contract wird mit einer künstlichen Nextcloud-/`occ`-Umgebung
+geprüft: Das erste Fachprodukt bleibt ohne aktivierte OrgSuite, jede der
+fünfzehn möglichen Produktpaarungen aktiviert OrgSuite, der vollständige
+Suite-Installer aktiviert alle katalogisierten Bundle-Apps, und manipulierte
+Prüfsummen werden abgewiesen. LocalBase gehört nicht zu den Bundles. Der
+Nachweis weiterer erforderlicher Kategorie-B-Provider bleibt ein zusätzliches
+Installations- und Delivery-Gate.
 
 ## Stufe 2: Nextcloud-Container
 
@@ -33,7 +39,9 @@ Der Installer-Contract wird mit einer künstlichen Nextcloud-/`occ`-Umgebung gep
 RUN_DDEV_CHECKS=1 scripts/check-flz-full-suite-delivery
 ```
 
-Diese Stufe ergänzt den Nextcloud-Status und prüft, ob alle acht gebündelten Apps aktiviert sind.
+Diese Stufe ergänzt den Nextcloud-Status und prüft, ob alle sieben
+katalogisierten Bundle-Apps aktiviert sind. Die erforderlichen öffentlichen
+Provider müssen zusätzlich kompatibel und verfügbar sein.
 
 DDEV ist keine Vorlage für Produktion. DDEV-Pfade, Benutzer, Containerpfade, PHP-Binaries, Datenbankzugänge und andere lokale Annahmen dürfen nicht auf die Zielumgebung übertragen werden. Für Staging oder Produktion werden reale Pfade, Benutzer, `apps_paths`, PHP-Binary und CLI-Memory-Limit separat ermittelt und der Umgebungswechsel ausdrücklich benannt.
 
@@ -92,6 +100,10 @@ scripts/check-flz-full-suite-delivery
 ```
 
 Die Rechtematrizen erzeugen temporäre Konten und Gruppenmitgliedschaften für typische Allow-/Deny-Fälle und räumen sie auch bei Fehlern wieder auf. Sie verändern keine vorhandenen Fachdatensätze.
+
+## Bedienungsregression
+
+Verbindliches Prinzip ab 2026-12-04: „Was funktioniert, darf bleiben“. Ergänzt die bestehenden Gate-Stufen, ersetzt sie nicht. Vor jedem Release ist je betroffener App eine nachvollziehbare Auswirkungsanalyse des erlernten Bedienablaufs erforderlich, dokumentiert im App-Repository im Abschnitt „Bedienungsregression“ der manuellen Abnahmeprüfvorschrift: Referenzstand (Release/Tag/Commit und Plattformversion; ohne freigegebenen Stand ein eindeutig als solcher gekennzeichneter Entwicklungsreferenzstand), betroffene Rollen und Kernabläufe, Ergebnis je Ablauf (bestanden / fehlgeschlagen / nicht geprüft / nicht betroffen mit Begründung; projektspezifische Statusbegriffe der App haben Vorrang). Kernabläufe werden anhand stabiler semantischer Merkmale geprüft (Aktionen auffindbar, Bezeichnungen und Reihenfolge nachvollziehbar, Navigation erhalten, Berechtigungsgrenzen korrekt; bei relevanter Änderung zusätzlich Tastatur/Fokus, responsive Ansicht, Fehlersituationen und Standardwerte). Änderungen gemeinsamer UI-Komponenten (flz_shared) nennen zusätzlich die Verbraucherliste aus `flz_shared/README.md` und werden je Verbraucher geprüft. Unbegründete Bedienungsregressionen oder fehlende verpflichtende Nachweise blockieren die reguläre Freigabe; bei zulässigen Änderungen werden Handbuch, Screenshots und Release Notes (vorher / jetzt / warum / was ist zu tun) versionsbezogen aktualisiert.
 
 ## Releaseentscheidung
 
